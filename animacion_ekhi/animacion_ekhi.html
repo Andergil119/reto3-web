@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coche</title>
+
+    <style>
+        body {
+            background: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .fabrica {
+            background: lightgray;
+            width: 600px;
+            height: 200px;
+            margin: auto;
+            position: relative;
+            border: 2px solid black;
+            overflow: hidden;
+        }
+
+        .coche {
+            position: absolute;
+            left: 0px;
+            bottom: 40px;
+            animation: avanzar 8s linear infinite;
+        }
+
+        .base {
+            width: 100px;
+            height: 10px;
+            background: black;
+        }
+
+        .rueda {
+            width: 20px;
+            height: 20px;
+            background: black;
+            position: absolute;
+            top: 0px;
+            border-radius: 0px;
+        }
+
+        .una {
+            left: 10px;
+        }
+
+        .dos {
+            left: 70px;
+        }
+
+        .techo {
+            width: 60px;
+            height: 25px;
+            background: blue;
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            opacity: 0;
+            animation: aparecer 8s infinite;
+        }
+
+        .motor {
+            width: 15px;
+            height: 15px;
+            background: red;
+            position: absolute;
+            bottom: 15px;
+            left: 75px;
+            opacity: 0;
+            animation: motor 8s infinite;
+        }
+
+        @keyframes avanzar {
+            from {
+                left: 0px;
+            }
+            to {
+                left: 500px;
+            }
+        }
+
+        @keyframes aparecer {
+            0%, 40% {
+                opacity: 0;
+            }
+            50%, 100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes motor {
+            0%, 70% {
+                opacity: 0;
+            }
+            80%, 100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Fabrica de coches</h2>
+    <p>Montaje de un coche</p>
+
+    <div class="fabrica">
+
+        <div class="coche">
+
+            <div class="base"></div>
+            <div class="rueda una"></div>
+            <div class="rueda dos"></div>
+            <div class="techo"></div>
+            <div class="motor"></div>
+
+        </div>
+
+    </div>
+
+    <p>Primero la base, despues las ruedas, la parte de arriba y el motor.</p>
+
+</body>
+</html>
