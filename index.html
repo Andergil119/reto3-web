@@ -20,6 +20,27 @@
             padding: 20px;
         }
 
+         nav {
+            background-color: #2c5282;
+            text-align: center;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 14px;
+            cursor: pointer;
+        }
+
+        nav button:hover, nav button.activo {
+            background-color: #1a365d;
+        }
+        
+         main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
 
         footer {
             text-align: center;
@@ -37,8 +58,18 @@
         <p>Proyecto de clase</p>
     </header>
 
-   <main>
+    <nav>
+        <button class="activo" onclick="mostrarSeccion('simulacion', this)">1. Línea de montaje</button>
+        <button onclick="mostrarSeccion('juego', this)">2. Juego laboral</button>
+        <button onclick="mostrarSeccion('contacto', this)">3. Formulario en inglés</button>
+        <button onclick="mostrarSeccion('modulos', this)">4. Módulos del proyecto</button>
+        <button onclick="mostrarSeccion('common-questions', this)">5. Common Questions</button>
+    </nav>
 
+   <main>
+ <section id="simulacion" class="seccion visible">
+            <h2>Línea de montaje de un coche</h2>
+            <p>En esta parte se puede ver cómo se va montando un coche paso a paso.</p>
    </main>
 
     <footer>
