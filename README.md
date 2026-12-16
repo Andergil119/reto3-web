@@ -1,6 +1,6 @@
 # Tintin CorreCorre SL
 
-Página web del proyecto **Tintin CorreCorre SL**, desarrollado como parte del módulo de Lenguaje de Marcas del ciclo formativo 1DM3 en CEBANC.
+Página web del proyecto Tintin CorreCorre SL, desarrollado como parte del módulo de Lenguaje de Marcas 
 
 El sitio presenta un sistema de trazabilidad para líneas de montaje de automóviles y reúne varios apartados relacionados con programación, bases de datos, digitalización, formación laboral y atención al cliente.
 
@@ -33,7 +33,6 @@ La web contiene seis apartados accesibles desde el menú superior:
 - JavaScript
 - Formularios y elementos interactivos
 
-No utiliza frameworks ni dependencias externas.
 
 ## Archivo principal
 
