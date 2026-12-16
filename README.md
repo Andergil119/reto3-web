@@ -10,7 +10,7 @@ La web contiene seis apartados accesibles desde el menú superior:
 
 1. **Línea de montaje**  
    Animación realizada en HTML y CSS que muestra las fases de montaje de un coche: chasis, ruedas, carrocería y motor.
-
+   De las animaciones que hicimos nos quedamos con la de Eneko
 2. **Ejercicio empleado**  
    Cuestionario sobre el XIX Convenio Colectivo de Consultoría y TIC. Permite responder las preguntas, corregirlas, ver el número de aciertos y borrar las respuestas.
 
