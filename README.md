@@ -1,68 +1,62 @@
-# Control de componentes de fábrica
+# Tintin CorreCorre SL
 
-Programa de consola en Python para consultar componentes de una fábrica, buscar registros, cambiar el estado de una estación y consultar el historial de cambios. También permite exportar un informe de componentes a texto.
+Página web del proyecto **Tintin CorreCorre SL**, desarrollado como parte del módulo de Lenguaje de Marcas del ciclo formativo 1DM3 en CEBANC.
 
-## Requisitos
+El sitio presenta un sistema de trazabilidad para líneas de montaje de automóviles y reúne varios apartados relacionados con programación, bases de datos, digitalización, formación laboral y atención al cliente.
 
-- Python 3.10 o posterior.
-- No necesita instalar paquetes: solo utiliza módulos incluidos en Python (`json` y `datetime`).
+## Contenido
 
-## Cómo ejecutarlo
+La web contiene seis apartados accesibles desde el menú superior:
 
-Abre una terminal en la carpeta del proyecto y ejecuta:
+1. **Línea de montaje**  
+   Animación realizada en HTML y CSS que muestra las fases de montaje de un coche: chasis, ruedas, carrocería y motor.
 
-```bash
-python reto3.py
-```
+2. **Ejercicio empleado**  
+   Cuestionario sobre el XIX Convenio Colectivo de Consultoría y TIC. Permite responder las preguntas, corregirlas, ver el número de aciertos y borrar las respuestas.
 
-El programa muestra un menú con estas opciones:
+3. **Client Communication**  
+   Formulario de atención al cliente con selección de fábrica, tipo de solicitud, correo electrónico y descripción del problema. También incluye preguntas frecuentes interactivas.
 
-1. **Mostrar componentes e inventario:** muestra el código, nombre, cantidad, calidad y estación de cada componente.
-2. **Buscar componente:** busca por código completo o por una parte del nombre.
-3. **Cambiar estado de una estación:** actualiza el estado de un componente, solicita el nombre del operador y la fecha y hora, y añade el cambio al historial.
-4. **Mostrar historial de producción:** muestra los movimientos guardados.
-5. **Exportar informe TXT:** crea `informe_componentes.txt` en la carpeta desde la que se ejecuta el programa.
-6. **Guardar y salir:** guarda los datos y termina la aplicación.
+4. **Módulos del proyecto**  
+   Resumen de los módulos implicados: programación, bases de datos, digitalización y sostenibilidad, IPE 1 y Lenguaje de Marcas.
 
-Los estados de estación disponibles son **Operativa**, **Funcionamiento precario** y **Fuera de línea**. La fecha y hora deben introducirse con el formato `DD-MM-YYYY HH:MM`.
+5. **Common Questions**  
+   Sección en inglés con diez preguntas frecuentes sobre el proyecto, la trazabilidad, las bases de datos y los canales de comunicación.
 
-## Archivos de datos
+6. **Área de clientes**  
+   Información sobre el funcionamiento del sistema de trazabilidad, los servicios incluidos, los requisitos de implantación y los datos de contacto.
 
-El programa lee y guarda los datos en dos archivos JSON situados en la carpeta desde la que se ejecuta:
+## Tecnologías utilizadas
 
-- `componentes.json`: lista de componentes.
-- `historial_produccion.json`: lista de movimientos y cambios de estado.
+- HTML5 semántico
+- CSS3 y animaciones
+- JavaScript
+- Formularios y elementos interactivos
 
-Si un archivo no existe o no contiene una lista JSON válida, el programa avisa y empieza con una lista vacía. Los cambios se guardan al actualizar correctamente el estado de una estación y al elegir **Guardar y salir**.
+No utiliza frameworks ni dependencias externas.
 
-Cada componente debe contener las claves que utiliza el programa, por ejemplo:
+## Archivo principal
 
-```json
-[
-    {
-        "codigo": "C001",
-        "nombre": "Motor",
-        "cantidad": 12,
-        "calidad": "A",
-        "estacion": "Montaje",
-        "estado_estacion": "Operativa",
-        "operador": "Ane",
-        "fecha": "16-12-2026 12:30",
-        "observaciones": ""
-    }
-]
-```
+- `index.html`: contiene toda la estructura, los estilos, el contenido y las funciones JavaScript del proyecto.
 
-Los movimientos del historial contienen `codigo`, `accion`, `cantidad`, `operador`, `fecha` y `calidad`. Al cambiar el estado de una estación, el valor anterior y el nuevo se registran en `calidad`, por ejemplo: `"Operativa -> Fuera de linea"`.
+## Ejecución
 
-## Organización del código
+No es necesario instalar dependencias ni utilizar un servidor.
 
-Todo el programa está en [`reto3.py`](reto3.py):
+Puedes abrir el archivo `index.html` directamente con un navegador:
 
-- **Carga, guardado y exportación:** `fn_CargarDatos_lst` lee listas JSON; `fn_GuardarDatos_vo` las guarda; `fn_ExportarInforme_vo` genera el informe TXT.
-- **Búsqueda y validación:** `fn_BuscarComponente_dict` localiza por código; `fn_FechaValida_bo` comprueba la fecha y `fn_PedirFecha_str` vuelve a pedirla hasta que sea válida.
-- **Consultas:** `fn_MostrarComponentes_vo`, `fn_BuscarComponente_vo` y `fn_MostrarHistorial_vo` muestran datos en la consola.
-- **Actualización:** `fn_CambiarEstadoEstacion_bo` valida los datos, actualiza el estado y añade el movimiento al historial.
-- **Inicio y menú:** `fn_Main_vo` carga los archivos, presenta las opciones y coordina las acciones. La condición `if __name__ == "__main__":` inicia el programa cuando se ejecuta directamente el archivo.
+1. Abre la carpeta del proyecto.
+2. Haz doble clic en `index.html`.
+3. Navega por las pestañas del menú.
 
-El programa permite consultar las cantidades registradas, pero no incluye opciones para aumentarlas o reducirlas.
+También puedes utilizar la extensión **Live Server** de Visual Studio Code y seleccionar **Open with Live Server**.
+
+## Funcionamiento
+
+- Los botones de navegación muestran y ocultan las secciones mediante JavaScript.
+- La animación representa las cuatro fases principales del montaje de un coche.
+- El ejercicio laboral permite corregir y limpiar las respuestas de cada día.
+- El formulario muestra una confirmación de envío al ser enviado.
+
+
+
