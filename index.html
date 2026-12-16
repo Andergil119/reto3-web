@@ -234,7 +234,7 @@
         }
 
 
-        /* Aparición de la carrocería */
+     
         @keyframes ponerCarroceria {
             0%, 49% {
                 opacity: 0;
@@ -256,7 +256,7 @@
         }
 
 
-        /* Estilos del juego */
+        
         .caja-pregunta {
             background-color: #f7fafc;
             border: 1px solid #cbd5e1;
@@ -295,7 +295,7 @@
         }
 
 
-        /* Estilos del formulario */
+    
         .form-grupo {
             margin-bottom: 15px;
         }
@@ -322,7 +322,6 @@
         }
 
 
-        /* Estilos de los módulos */
         .grid-modulos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -362,7 +361,7 @@
         #juego .labor-resultado { margin-top: 18px; padding: 12px; background: #d9e2ec; border-left: 4px solid #243b53; font-weight: bold; display: none; }
 
 
-        /* Preguntas frecuentes: mismo estilo sencillo que el juego laboral */
+   
         #common-questions .pregunta {
             border: 1px solid #d9e2ec;
             background: #fafbfc;
@@ -393,13 +392,14 @@
     </header>
 
 
-    <!-- Menú -->
+
     <nav>
         <button class="activo" onclick="mostrarSeccion('simulacion', this)">1. Línea de montaje</button>
         <button onclick="mostrarSeccion('juego', this)">2. Ejercicio empleado</button>
         <button onclick="mostrarSeccion('contacto', this)">3. Client Communication</button>
         <button onclick="mostrarSeccion('modulos', this)">4. Módulos del proyecto</button>
         <button onclick="mostrarSeccion('common-questions', this)">5. Common Questions</button>
+        <button onclick="mostrarSeccion('clientes', this)">6. Área de clientes</button>
     </nav>
 
 
@@ -863,6 +863,56 @@
                     <p>Juego para aprender normativa laboral y una página web donde juntamos los diferentes apartados.</p>
                 </div>
             </div>
+        </section>
+        <section id="clientes" class="seccion">
+            <h2>Área de clientes</h2>
+            <p>Gracias por confiar en Tintin CorreCorre SL. Aquí encontraréis cómo funciona el sistema de trazabilidad de vuestra línea de montaje, qué incluye el servicio y cómo contactar con nosotros si necesitáis ayuda.</p>
+
+            <h3>Qué hace el sistema por vosotros</h3>
+            <p>Registra cada componente que pasa por la cadena de montaje: su calidad (mediciones y pruebas), cuándo se trabajó, qué operador lo hizo y en qué estado estaba el puesto. Con esa información podéis consultar el historial de cualquier pieza y, si aparece un defecto, localizar su origen con rapidez.</p>
+
+            <h3>Qué incluye el servicio</h3>
+            <div class="grid-modulos">
+                <div class="tarjeta-modulo">
+                    <h4>Registro en los puestos</h4>
+                    <p>Aplicación de consola con menú, búsqueda e informes, para registrar los componentes en cada puesto.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Solución temporal</h4>
+                    <p>Archivos de texto y JSON para trabajar desde el primer día mientras se implanta la base de datos.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Base de datos MySQL</h4>
+                    <p>Centraliza la información para consultar el historial y relacionar calidad, turnos y mantenimiento.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Simulación y formación</h4>
+                    <p>Animación de la línea de montaje y juego para repasar la normativa laboral.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Atención en inglés</h4>
+                    <p>Formulario de contacto y preguntas frecuentes para las fábricas de países anglófonos.</p>
+                </div>
+            </div>
+
+            <h3>Cómo pedir ayuda</h3>
+            <p>Para dudas, incidencias o peticiones de mejora, usad el formulario de la pestaña "Client Communication" o escribid a [correo]. Indicad siempre el número de serie del componente o el lote afectado y el puesto, para poder responder más rápido. Nuestro plazo de respuesta es de [X] días laborables.</p>
+
+            <h3>Qué necesitamos de vosotros</h3>
+            <ul>
+                <li>Una persona de contacto en cada planta.</li>
+                <li>Acceso a los puestos donde se registrarán los componentes.</li>
+                <li>Los valores de referencia de calidad de cada tipo de pieza.</li>
+            </ul>
+
+            <h3>Seguridad de los datos</h3>
+            <p>Cada persona accede solo a lo que necesita según sus permisos, y hacemos copias de seguridad de la información. Los datos de producción se usan únicamente para el servicio contratado.</p>
+
+            <h3>Próximos pasos</h3>
+            <p>Empezamos con una infraestructura en la nube pública. Si funciona bien y la planta lo necesita, el siguiente paso es una solución híbrida, con un servidor local en cada fábrica, para responder más rápido y seguir trabajando aunque falle la conexión.</p>
+
+            <h3>Contacto</h3>
+            <p>[Nombre del responsable] · [correo] · [teléfono]</p>
         </section>
     </main>
 
