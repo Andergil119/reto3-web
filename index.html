@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kbyte SL</title>
+    <title>Tintin CorreCorre SL</title>
     <style>
+        /* Estilos generales */
         body {
             margin: 0;
             font-family: Arial, sans-serif;
@@ -20,10 +21,13 @@
             padding: 20px;
         }
 
-         nav {
+
+        nav {
             background-color: #2c5282;
             text-align: center;
         }
+
+
         nav button {
             background: none;
             border: none;
@@ -32,19 +36,349 @@
             cursor: pointer;
         }
 
+
         nav button:hover, nav button.activo {
             background-color: #1a365d;
         }
-        
-         main {
+
+
+        main {
             max-width: 1000px;
             margin: 20px auto;
             padding: 0 15px;
         }
 
+
+        .seccion {
+            display: none;
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+
+        .seccion.visible {
+            display: block;
+        }
+
+
+        h2 {
+            color: #1e3a5f;
+        }
+
+
+        .btn {
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+
+        /* Animación de la línea de montaje */
+        .fabrica-linea {
+            position: relative;
+            width: 90%;
+            height: 260px;
+            margin: auto;
+            background-color: white;
+        }
+
+
+        /* Colocamos las cuatro fases en una fila */
+        .fabrica-estaciones {
+            display: flex;
+            padding-top: 15px;
+        }
+
+
+        .fabrica-estacion {
+            width: 25%;
+        }
+
+
+        /* Número de cada fase */
+        .fabrica-numero {
+            width: 30px;
+            height: 30px;
+            margin: auto auto 5px;
+            line-height: 30px;
+            color: white;
+            background-color: green;
+        }
+
+
+        /* Cinta transportadora */
+        .fabrica-cinta {
+            position: absolute;
+            bottom: 25px;
+            width: 100%;
+            height: 20px;
+            background-color: #555555;
+        }
+
+
+        /* El coche se mueve de izquierda a derecha */
+        .fabrica-coche {
+            position: absolute;
+            bottom: 42px;
+            left: 0;
+            width: 120px;
+            height: 60px;
+            animation: avanzar 12s linear infinite;
+        }
+
+
+        /* Base del coche */
+        .fabrica-chasis {
+            position: absolute;
+            bottom: 12px;
+            left: 5px;
+            width: 110px;
+            height: 5px;
+            background-color: black;
+        }
+
+
+        /* Las ruedas aparecen durante la animación */
+        .fabrica-rueda {
+            position: absolute;
+            bottom: 0;
+            width: 16px;
+            height: 16px;
+            background-color: black;
+            opacity: 0;
+            animation: ponerRuedas 12s infinite;
+        }
+
+
+        /* Posición de las ruedas */
+        .fabrica-ruedaAtras {
+            left: 15px;
+        }
+
+
+        .fabrica-ruedaDelante {
+            right: 15px;
+        }
+
+
+        /* La carrocería aparece después de las ruedas */
+        .fabrica-carroceria {
+            position: absolute;
+            bottom: 17px;
+            left: 10px;
+            width: 100px;
+            height: 25px;
+            background-color: blue;
+            opacity: 0;
+            animation: ponerCarroceria 12s infinite;
+        }
+
+
+        /* Ventana del coche */
+        .fabrica-ventana {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            width: 40px;
+            height: 15px;
+            background-color: lightblue;
+        }
+
+
+        /* Puerta del coche */
+        .fabrica-puerta {
+            position: absolute;
+            top: 0;
+            left: 50px;
+            width: 2px;
+            height: 25px;
+            background-color: white;
+        }
+
+
+        /* El motor aparece al final */
+        .fabrica-motor {
+            position: absolute;
+            top: 6px;
+            right: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: orange;
+            opacity: 0;
+            animation: ponerMotor 12s infinite;
+        }
+
+
+        /* Movimiento del coche */
+        @keyframes avanzar {
+            from {
+                left: 0;
+            }
+            to {
+                left: calc(100% - 120px);
+            }
+        }
+
+
+        /* Aparición de las ruedas */
+        @keyframes ponerRuedas {
+            0%, 24% {
+                opacity: 0;
+            }
+            28%, 100% {
+                opacity: 1;
+            }
+        }
+
+
+        /* Aparición de la carrocería */
+        @keyframes ponerCarroceria {
+            0%, 49% {
+                opacity: 0;
+            }
+            53%, 100% {
+                opacity: 1;
+            }
+        }
+
+
+        /* Aparición del motor */
+        @keyframes ponerMotor {
+            0%, 74% {
+                opacity: 0;
+            }
+            78%, 100% {
+                opacity: 1;
+            }
+        }
+
+
+        /* Estilos del juego */
+        .caja-pregunta {
+            background-color: #f7fafc;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+        }
+
+
+        .opcion-quiz {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 10px;
+            background: white;
+            border: 1px solid #a0a0a0;
+            cursor: pointer;
+        }
+
+
+        .feedback-quiz {
+            margin-top: 15px;
+            padding: 12px;
+            display: none;
+        }
+
+
+        .correcto {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+
+
+        .incorrecto {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+
+
+        /* Estilos del formulario */
+        .form-grupo {
+            margin-bottom: 15px;
+        }
+
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+
+        .form-grupo input,
+        .form-grupo select,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 8px;
+        }
+
+
+        .faq-item {
+            background: #edf2f7;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+
+        /* Estilos de los módulos */
+        .grid-modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+
+        .tarjeta-modulo {
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            background-color: #f8fafc;
+        }
+
+
         footer {
             text-align: center;
             padding: 15px;
+        }
+
+
+        /* Estilos del nuevo cuestionario laboral */
+        #juego .web { max-width: 720px; margin: 0 auto; }
+        #juego .cabecera { border-bottom: 2px solid #243b53; padding-bottom: 12px; margin-bottom: 18px; }
+        #juego .barra-navegacion, #juego .labor-nav { margin: 12px 0 20px; }
+        #juego .labor-nav button, #juego .acciones button, #juego .labor-acciones button {
+            padding: 9px 15px; cursor: pointer; background: #243b53; color: white; border: 0; margin-right: 8px;
+        }
+        #juego .dia-bloque { display: none; }
+        #juego .dia-bloque.activo { display: block; }
+        #juego .pregunta { border: 1px solid #d9e2ec; background: #fafbfc; padding: 12px 15px; margin-bottom: 14px; }
+        #juego .pregunta.bien { border-color: #2f855a; background: #f0fff4; }
+        #juego .pregunta.mal { border-color: #c53030; background: #fff5f5; }
+        #juego select { margin-top: 8px; padding: 5px 8px; }
+        #juego .solucion { margin-top: 6px; font-size: 13px; font-weight: bold; }
+        #juego .labor-acciones { margin-top: 15px; }
+        #juego .labor-acciones .labor-secundario { background: #829ab1; }
+        #juego .labor-resultado { margin-top: 18px; padding: 12px; background: #d9e2ec; border-left: 4px solid #243b53; font-weight: bold; display: none; }
+
+
+        /* Preguntas frecuentes: mismo estilo sencillo que el juego laboral */
+        #common-questions .pregunta {
+            border: 1px solid #d9e2ec;
+            background: #fafbfc;
+            padding: 12px 15px;
+            margin-bottom: 14px;
+        }
+
+
+        #common-questions .pregunta p {
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+
+        #common-questions .faq-answer {
+            margin-bottom: 0;
         }
 
 
@@ -54,27 +388,570 @@
 
 
     <header>
-        <h1>Kbyte SL</h1>
+        <h1>Tintin CorreCorre SL</h1>
         <p>Proyecto de clase</p>
     </header>
 
+
+    <!-- Menú -->
     <nav>
         <button class="activo" onclick="mostrarSeccion('simulacion', this)">1. Línea de montaje</button>
-        <button onclick="mostrarSeccion('juego', this)">2. Juego laboral</button>
-        <button onclick="mostrarSeccion('contacto', this)">3. Formulario en inglés</button>
+        <button onclick="mostrarSeccion('juego', this)">2. Ejercicio empleado</button>
+        <button onclick="mostrarSeccion('contacto', this)">3. Client Communication</button>
         <button onclick="mostrarSeccion('modulos', this)">4. Módulos del proyecto</button>
         <button onclick="mostrarSeccion('common-questions', this)">5. Common Questions</button>
     </nav>
 
-   <main>
- <section id="simulacion" class="seccion visible">
+
+    <main>
+        <section id="simulacion" class="seccion visible">
             <h2>Línea de montaje de un coche</h2>
             <p>En esta parte se puede ver cómo se va montando un coche paso a paso.</p>
-   </main>
+
+
+            <!-- Animación del coche -->
+            <div id="contenedor-css">
+
+
+                <div class="fabrica-linea">
+                    <div class="fabrica-estaciones">
+                        <div class="fabrica-estacion">
+                            <div class="fabrica-numero">1</div>
+                            Entra el chasis
+                        </div>
+                        <div class="fabrica-estacion">
+                            <div class="fabrica-numero">2</div>
+                            Se ponen las ruedas
+                        </div>
+                        <div class="fabrica-estacion">
+                            <div class="fabrica-numero">3</div>
+                            Se pone la carrocería
+                        </div>
+                        <div class="fabrica-estacion">
+                            <div class="fabrica-numero">4</div>
+                            Se coloca el motor
+                        </div>
+                    </div>
+                    <div class="fabrica-coche">
+                        <div class="fabrica-chasis"></div>
+                        <div class="fabrica-rueda fabrica-ruedaAtras"></div>
+                        <div class="fabrica-rueda fabrica-ruedaDelante"></div>
+                        <div class="fabrica-carroceria">
+                            <div class="fabrica-ventana"></div>
+                            <div class="fabrica-puerta"></div>
+                            <div class="fabrica-motor"></div>
+                        </div>
+                    </div>
+                    <div class="fabrica-cinta"></div>
+                </div>
+                <p><small><strong>Así se representa el montaje: primero aparece el chasis, luego las ruedas, después la carrocería y al final el motor.</strong></small></p>
+            </div>
+        </section>
+        <section id="juego" class="seccion">
+            <h2>XIX Convenio Colectivo de Consultoría y TIC</h2>
+            <p>Cuestionario para repasar algunos temas del convenio. El día 1 tiene 10 preguntas y el día 2 contiene las preguntas que venían en el código enviado.</p>
+            <div class="labor-nav">
+                <button type="button" onclick="proximoDia()">Próximo día</button>
+                <span id="labor-dia-texto">Día 1</span>
+            </div>
+            <div id="dia1" class="dia-bloque activo">
+<h3>10 preguntas</h3>
+
+
+        <div class="pregunta" id="d1-p1" data-ok="B">
+            <p><strong>1. ¿Cuántas horas ordinarias diarias de trabajo efectivo se pueden realizar como máximo?</strong></p>
+            A) 8 horas diarias<br>
+            B) 9 horas diarias<br>
+            C) 10 horas diarias<br>
+            D) 7 horas y media diarias<br>
+            Respuesta:
+            <select id="d1-s1">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol1"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p2" data-ok="B">
+            <p><strong>2. ¿Cuál es el máximo de horas semanales que se pueden realizar en las empresas que tengan establecida jornada intensiva durante el verano (salvo pacto con los representantes)?</strong></p>
+            A) 35 horas semanales<br>
+            B) 36 horas semanales<br>
+            C) 37,5 horas semanales<br>
+            D) 38 horas semanales<br>
+            Respuesta:
+            <select id="d1-s2">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol2"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p3" data-ok="B">
+            <p><strong>3. ¿De cuántos meses es el período de prueba que puede pactarse para el Grupo C dentro del Área funcional 1 y 2?</strong></p>
+            A) 6 meses<br>
+            B) 4 meses<br>
+            C) 3 meses<br>
+            D) 2 meses<br>
+            Respuesta:
+            <select id="d1-s3">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol3"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p4" data-ok="A">
+            <p><strong>4. ¿De cuántos días es el período de prueba para los contratos eventuales por circunstancias de la producción en el Grupo E del Área funcional 6?</strong></p>
+            A) 15 días<br>
+            B) 30 días<br>
+            C) 45 días<br>
+            D) 3 meses<br>
+            Respuesta:
+            <select id="d1-s4">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol4"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p5" data-ok="B">
+            <p><strong>5. ¿Con cuántos días laborables de antelación mínima debe hacerse pública una nueva contratación mediante aviso en el tablón y comunicación al Comité de Empresa (salvo urgencia)?</strong></p>
+            A) 3 días laborables<br>
+            B) 5 días laborables<br>
+            C) 7 días laborables<br>
+            D) 10 días laborables<br>
+            Respuesta:
+            <select id="d1-s5">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol5"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p6" data-ok="C">
+            <p><strong>6. ¿Qué ocurre con los sábados a partir de las 14:00 horas (salvo en período de jornada intensiva o personal de vigilancia)?</strong></p>
+            A) Se pagan como horas extraordinarias<br>
+            B) Se compensan con descanso doble<br>
+            C) Tienen la consideración de laboralmente inhábiles<br>
+            D) Solo trabajan los grupos A y B<br>
+            Respuesta:
+            <select id="d1-s6">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol6"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p7" data-ok="C">
+            <p><strong>7. ¿Con qué porcentaje mínimo adicional se compensan las horas extraordinarias por tiempos equivalentes de descanso (salvo pacto individual en contrario)?</strong></p>
+            A) 25 %<br>
+            B) 50 %<br>
+            C) 75 %<br>
+            D) 100 %<br>
+            Respuesta:
+            <select id="d1-s7">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol7"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p8" data-ok="B">
+            <p><strong>8. ¿Cuál es el importe de la dieta completa para las áreas 1 a 5 a partir del 1 de enero de 2026?</strong></p>
+            A) 57,20 euros<br>
+            B) 58,92 euros<br>
+            C) 60,69 euros<br>
+            D) 41,29 euros<br>
+            Respuesta:
+            <select id="d1-s8">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol8"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p9" data-ok="C">
+            <p><strong>9. En un desplazamiento de trabajo que dure más de 60 días ininterrumpidos en una misma localidad, ¿en cuánto se reduce el importe de las dietas?</strong></p>
+            A) En un 50 %<br>
+            B) En un cuarto<br>
+            C) En un tercio<br>
+            D) No se reduce<br>
+            Respuesta:
+            <select id="d1-s9">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol9"></div>
+        </div>
+
+
+        <div class="pregunta" id="d1-p10" data-ok="C">
+            <p><strong>10. ¿Durante cuánto tiempo máximo complementan las empresas las prestaciones por incapacidad temporal hasta el 100 % del salario en enfermedades de más de treinta días (desde el quinto día de baja)?</strong></p>
+            A) 6 meses<br>
+            B) 9 meses<br>
+            C) 12 meses<br>
+            D) 18 meses<br>
+            Respuesta:
+            <select id="d1-s10">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d1-sol10"></div>
+        </div>
+</div>
+<div id="dia2" class="dia-bloque">
+<h3>4 preguntas disponibles</h3>
+
+
+        <div class="pregunta" id="d2-p1" data-ok="A">
+            <p><strong>1. ¿A partir de qué fecha se retrotrae la vigencia temporal del convenio?</strong></p>
+            A) 1 de enero de 2025<br>
+            B) 16 de abril de 2025<br>
+            C) 1 de enero de 2024<br>
+            D) 1 de julio de 2025<br>
+            Respuesta:
+            <select id="d2-s1">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d2-sol1"></div>
+        </div>
+
+
+        <div class="pregunta" id="d2-p2" data-ok="B">
+            <p><strong>2. ¿Qué personal queda excluido en todo caso del ámbito de aplicación del convenio?</strong></p>
+            A) Personal de administración interna<br>
+            B) Personal de alta dirección del art. 2.1.a) del Estatuto de los Trabajadores<br>
+            C) Personal del Área 2 (CAU)<br>
+            D) Personal con contrato fijo-discontinuo<br>
+            Respuesta:
+            <select id="d2-s2">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d2-sol2"></div>
+        </div>
+
+
+        <div class="pregunta" id="d2-p3" data-ok="C">
+            <p><strong>3. ¿Cuál es la jornada ordinaria máxima de trabajo efectivo en cómputo anual?</strong></p>
+            A) 1.750 horas anuales<br>
+            B) 1.780 horas anuales<br>
+            C) 1.800 horas anuales<br>
+            D) 1.826 horas anuales<br>
+            Respuesta:
+            <select id="d2-s3">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d2-sol3"></div>
+        </div>
+
+
+        <div class="pregunta" id="d2-p4" data-ok="D">
+            <p><strong>4. ¿En qué mes disfrutan de jornada intensiva las empresas sujetas a este convenio?</strong></p>
+            A) Julio<br>
+            B) Junio<br>
+            C) Septiembre<br>
+            D) Agosto<br>
+            Respuesta:
+            <select id="d2-s4">
+                <option value="">-- Elige --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <div class="solucion" id="d2-sol4"></div>
+        </div>
+
+
+</div>
+            <div class="labor-acciones">
+                <button type="button" onclick="corregirDia()">Corregir respuestas</button>
+                <button type="button" class="labor-secundario" onclick="limpiarDia()">Borrar respuestas</button>
+            </div>
+            <div class="labor-resultado" id="labor-resultado"></div>
+        </section>
+        <section id="contacto" class="seccion">
+            <h2>Client Communication Portal</h2>
+            <p>Use this form to send a question or report a problem from one of our factories.</p>
+
+
+            <form onsubmit="enviarFormulario(event)">
+                <div class="form-grupo">
+                    <label for="plant">Factory / Plant Location:</label>
+                    <select id="plant" required>
+                        <option value="">-- Select a plant --</option>
+                        <option value="USA">United States Plant (Detroit)</option>
+                        <option value="UK">United Kingdom Plant (Birmingham)</option>
+                        <option value="DE">Germany Partner Plant</option>
+                    </select>
+                </div>
+
+
+                <div class="form-grupo">
+                    <label for="type">Request Type:</label>
+                    <select id="type" required>
+                        <option value="inquiry">General Technical Inquiry</option>
+                        <option value="claim">Defective Component Claim (Template)</option>
+                        <option value="request">New Software Feature Request</option>
+                    </select>
+                </div>
+
+
+                <div class="form-grupo">
+                    <label for="email">Corporate Email:</label>
+                    <input type="email" id="email" placeholder="operator@company.com" required>
+                </div>
+
+
+                <div class="form-grupo">
+                    <label for="message">Detailed Description (Component ID, Batch, Issue):</label>
+                    <textarea id="message" rows="4" placeholder="Describe your request clearly..." required></textarea>
+                </div>
+
+
+                <button type="submit" class="btn">Send Request</button>
+            </form>
+            <p id="mensaje-envio" style="color: green; font-weight: bold; display: none; margin-top: 10px;">
+                Thank you! Your request has been logged into Kbyte SL system.
+            </p>
+
+
+            <hr style="margin: 25px 0;">
+            <h3>Interactive FAQ (Frequently Asked Questions)</h3>
+            <details class="faq-item">
+                <summary>How do I report a defective batch from the US factory?</summary>
+                <p>Select "Defective Component Claim" in the form above and include the component serial number and shift timestamp.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Where can I listen to the Kbyte Trendy Automotive Podcast?</summary>
+                <p>New episodes on Industry 4.0 and traceability are uploaded every Friday on our internal cloud portal.</p>
+            </details>
+        </section>
+
+
+        <section id="common-questions" class="seccion">
+            <h2>Common Questions</h2>
+            <p>Here are 10 common questions about our project and their answers.</p>
+
+
+            <div class="pregunta">
+                <p><strong>1. What is Kbyte SL?</strong></p>
+                <p class="faq-answer">Kbyte SL is a software company that works with other companies, including businesses in the automotive industry.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>2. What is the main goal of this project?</strong></p>
+                <p class="faq-answer">The goal is to create a system to record and organize information about the components used in a car production line.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>3. What information does the system collect?</strong></p>
+                <p class="faq-answer">It collects quality data, production dates and times, the operator's information and the status of each workstation.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>4. What is traceability?</strong></p>
+                <p class="faq-answer">Traceability means being able to follow a component and check its production history.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>5. Why do we use a MySQL database?</strong></p>
+                <p class="faq-answer">We use MySQL to store information in an organized way and find production data more easily.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>6. Why do we use text files?</strong></p>
+                <p class="faq-answer">Text files are a simple temporary way to save and check information while the main database is being developed.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>7. How can employees in the United States enter data?</strong></p>
+                <p class="faq-answer">They can use a Python program available through the cloud to enter information about components.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>8. What does the car animation show?</strong></p>
+                <p class="faq-answer">It shows the car assembly process step by step: the chassis, the wheels, the bodywork and the engine.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>9. What is the labour-law game for?</strong></p>
+                <p class="faq-answer">It helps employees learn about working hours and labour rules by answering questions.</p>
+            </div>
+
+
+            <div class="pregunta">
+                <p><strong>10. How can customers contact the company?</strong></p>
+                <p class="faq-answer">They can use the contact form in English to ask a question, report a problem or request a new feature.</p>
+            </div>
+        </section>
+        <section id="modulos" class="seccion">
+            <h2>Módulos que forman el proyecto</h2>
+            <div class="grid-modulos">
+                <div class="tarjeta-modulo">
+                    <h4>Programación & Entornos</h4>
+                    <p>Programa para los trabajadores y un pequeño script de Python para la fábrica de Estados Unidos.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Bases de Datos (MySQL)</h4>
+                    <p>Base de datos para guardar información sobre la calidad, los turnos y el mantenimiento.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>Digitalización & Sostenibilidad</h4>
+                    <p>En este apartado hablamos de la nube, los datos, la seguridad y cómo hacer una web que no consuma demasiados recursos.</p>
+                </div>
+                <div class="tarjeta-modulo">
+                    <h4>IPE 1 & Lenguaje de Marcas</h4>
+                    <p>Juego para aprender normativa laboral y una página web donde juntamos los diferentes apartados.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
 
     <footer>
-        Kbyte SL | Proyecto de 1DM3 - CEBANC
+        Tintin correCorre SL | Proyecto de 1DM3 - CEBANC
     </footer>
+    <script>
+        // Cambia entre los apartados del menú
+        function mostrarSeccion(id, boton) {
+            var secciones = document.getElementsByClassName("seccion");
+            var botones = document.querySelectorAll("nav button");
 
+
+            for (var i = 0; i < secciones.length; i++) {
+                secciones[i].classList.remove("visible");
+            }
+
+
+            for (var i = 0; i < botones.length; i++) {
+                botones[i].classList.remove("activo");
+            }
+
+
+            document.getElementById(id).classList.add("visible");
+            boton.classList.add("activo");
+        }
+
+
+        // Control del cuestionario laboral
+        var diaActual = 1;
+
+
+        function proximoDia() {
+            document.getElementById("dia" + diaActual).classList.remove("activo");
+            if (diaActual == 1) { diaActual = 2; } else { diaActual = 1; }
+            document.getElementById("dia" + diaActual).classList.add("activo");
+            document.getElementById("labor-dia-texto").innerHTML = "Día " + diaActual;
+            document.getElementById("labor-resultado").style.display = "none";
+        }
+
+
+        function corregirDia() {
+            var preguntasDia = document.querySelectorAll("#dia" + diaActual + " .pregunta");
+            var aciertos = 0;
+            for (var i = 0; i < preguntasDia.length; i++) {
+                var pregunta = preguntasDia[i];
+                var numero = i + 1;
+                var respuesta = document.getElementById("d" + diaActual + "-s" + numero).value;
+                var correcta = pregunta.getAttribute("data-ok");
+                var solucion = document.getElementById("d" + diaActual + "-sol" + numero);
+                pregunta.classList.remove("bien", "mal");
+                if (respuesta == correcta) {
+                    aciertos++;
+                    pregunta.classList.add("bien");
+                    solucion.innerHTML = "Respuesta correcta.";
+                } else {
+                    pregunta.classList.add("mal");
+                    solucion.innerHTML = respuesta == "" ? "No has elegido una respuesta. La correcta es " + correcta + "." : "La respuesta correcta es " + correcta + ".";
+                }
+            }
+            var resultado = document.getElementById("labor-resultado");
+            resultado.style.display = "block";
+            resultado.innerHTML = "Has acertado " + aciertos + " de " + preguntasDia.length + " preguntas.";
+        }
+
+
+        function limpiarDia() {
+            var preguntasDia = document.querySelectorAll("#dia" + diaActual + " .pregunta");
+            for (var i = 0; i < preguntasDia.length; i++) {
+                var numero = i + 1;
+                document.getElementById("d" + diaActual + "-s" + numero).value = "";
+                preguntasDia[i].classList.remove("bien", "mal");
+                document.getElementById("d" + diaActual + "-sol" + numero).innerHTML = "";
+            }
+            document.getElementById("labor-resultado").style.display = "none";
+        }
+
+
+        // Muestra un mensaje al enviar el formulario
+        function enviarFormulario(evento) {
+            evento.preventDefault();
+            document.getElementById("mensaje-envio").style.display = "block";
+        }
+
+
+    </script>
 </body>
 </html>
+
+
+
